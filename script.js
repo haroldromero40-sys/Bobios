@@ -20,3 +20,17 @@ window.addEventListener("load", () => {
   music.muted = false;   // activa el sonido después de cargar
   music.volume = 0.4;    // volumen inicial (40%)
 });
+window.addEventListener("load", () => {
+  const music = document.getElementById("bg-music");
+  music.volume = 0.4; // volumen inicial
+  music.muted = false; // activa el sonido después de cargar
+});
+
+// Si el navegador bloquea el autoplay, lo activamos al primer clic
+document.addEventListener("click", () => {
+  const music = document.getElementById("bg-music");
+  if (music.paused) {
+    music.play();
+  }
+});
+
